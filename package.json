@@ -37,11 +37,11 @@
   "author": "Frontier Tower",
   "license": "MIT",
   "devDependencies": {
-    "@vitest/ui": "^2.1.0",
+    "@vitest/ui": "^3.2.7",
     "happy-dom": "^21.0.4",
     "tsup": "^9.0.0",
     "typescript": "^6.0.3",
-    "vitest": "^2.1.0"
+    "vitest": "^4.1.12"
   },
   "repository": {
     "type": "git",
