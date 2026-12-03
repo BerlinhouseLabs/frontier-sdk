@@ -182,8 +182,10 @@ export interface OnRampResponse<T = UsdDepositInstructions | EurDepositInstructi
 export interface LinkedBank {
   /** External account ID */
   id: string;
-  /** Bank name */
-  bankName: string;
+  /** Account type: US (ACH/wire) or IBAN (SEPA) */
+  accountType: 'us' | 'iban';
+  /** Bank name, or null when the bank didn't report one */
+  bankName: string | null;
   /** Last 4 digits of account number */
   last4: string;
   /** Withdrawal address for this bank */
@@ -787,7 +789,7 @@ export class WalletAccess {
    * ```typescript
    * const { banks } = await sdk.getWallet().getLinkedBanks();
    * banks.forEach(bank => {
-   *   console.log(`${bank.bankName} (****${bank.last4})`);
+   *   console.log(`${bank.bankName ?? 'Bank'} (****${bank.last4}, ${bank.accountType})`);
    * });
    * ```
    */
