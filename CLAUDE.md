@@ -14,11 +14,12 @@
 
 ```bash
 npm ci          # Node 22 (.nvmrc)
+npx tsc --noEmit  # typecheck, including src/test (vitest doesn't type-check)
 npm test        # vitest run (happy-dom)
 npm run build   # tsup -> dist/ (cjs, esm, d.ts)
 ```
 
-CI runs `npm ci`, build and test. `npx tsc --noEmit` currently fails on test files, so it isn't in CI yet.
+CI runs `npm ci`, the typecheck, build and test.
 
 ## Map
 
