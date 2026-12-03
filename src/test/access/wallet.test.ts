@@ -977,6 +977,7 @@ describe('WalletAccess', () => {
       banks: [
         {
           id: 'ea_abc123',
+          accountType: 'us',
           bankName: 'Chase',
           last4: '1111',
           withdrawalAddress: '0x1234567890abcdef',
@@ -984,9 +985,18 @@ describe('WalletAccess', () => {
         },
         {
           id: 'ea_def456',
+          accountType: 'iban',
           bankName: 'Deutsche Bank',
           last4: '3000',
           withdrawalAddress: '0xabcdef1234567890',
+          network: 'base',
+        },
+        {
+          id: 'ea_ghi789',
+          accountType: 'iban',
+          bankName: null,
+          last4: '4000',
+          withdrawalAddress: '0x0fedcba987654321',
           network: 'base',
         },
       ],
@@ -1015,10 +1025,20 @@ describe('WalletAccess', () => {
       const result = await wallet.getLinkedBanks();
 
       expect(result.banks[0].id).toBe('ea_abc123');
+      expect(result.banks[0].accountType).toBe('us');
       expect(result.banks[0].bankName).toBe('Chase');
       expect(result.banks[0].last4).toBe('1111');
       expect(result.banks[0].withdrawalAddress).toBe('0x1234567890abcdef');
       expect(result.banks[0].network).toBe('base');
+    });
+
+    it('should pass through IBAN accounts and a missing bank name', async () => {
+      mockRequest.mockResolvedValue(mockLinkedBanksResponse);
+
+      const result = await wallet.getLinkedBanks();
+
+      expect(result.banks[1].accountType).toBe('iban');
+      expect(result.banks[2].bankName).toBeNull();
     });
 
     it('should propagate errors from SDK', async () => {
